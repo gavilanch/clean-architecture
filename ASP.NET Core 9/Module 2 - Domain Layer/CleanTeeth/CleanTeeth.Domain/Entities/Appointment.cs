@@ -23,6 +23,7 @@ namespace CleanTeeth.Domain.Entities
 
         public Appointment(Guid patientId, Guid dentistId, Guid dentalOfficeId, TimeInterval timeInterval)
         {
+            //this is ok here because time intervals generally can start in the past just not for appointments - ie specific to this entity's needs
             if (timeInterval.Start < DateTime.UtcNow)
             {
                 throw new BusinessRuleException($"The start time cannot be in the past");
